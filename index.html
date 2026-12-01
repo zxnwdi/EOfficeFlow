@@ -1006,6 +1006,21 @@ function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return fa
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 
 var userCap=null,dbH=null,uid=null,sampleFn=null,dlCap=null,capsDone=false;
+/* saving files: Claude's downloads capability when present; in a normal browser tab fall back to a plain download link */
+function isFramed(){try{return window.self!==window.top}catch(e){return true}}
+function canSave(){return !!dlCap||!isFramed()}
+async function saveAny(filename,data){
+  if(dlCap)return dlCap.save({filename:filename,data:data});
+  if(isFramed())throw{code:"unavailable"};
+  if(/[^\x00-\x7F]/.test(filename)){
+    /* some browsers drop the whole name (and the .docx/.pdf extension) when a link download has Thai characters, so use a safe ASCII name */
+    var ext=filename.slice(filename.lastIndexOf(".")),base=ext===".csv"?(filename.indexOf("ทะเบียน")===0?"register":"history"):cur;
+    filename="E-Office-Flow-"+base+"-"+dayStr().replace(/-/g,"")+ext;
+  }
+  var blob=data instanceof Blob?data:new Blob([data],{type:"text/plain;charset=utf-8"});
+  var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},8000);
+}
 var capsReady=(async function(){
   try{if(window.claude){
     userCap=await window.claude.use("user");dbH=await window.claude.use("db");
@@ -2009,8 +2024,8 @@ function loadAsset(kind,file){
 function fname(ext){var s=(docs[cur].subject||TYPES[cur].label).replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40);return TYPES[cur].label.replace(/\s/g,"")+"_"+s+"."+ext}
 async function saveFile(name,data){
   await capsReady;
-  if(!dlCap){dlStatus("หน้านี้บันทึกไฟล์เองไม่ได้ ใช้ปุ่มคัดลอกข้อความ หรือเปิดใน Claude",true);return false}
-  try{await dlCap.save({filename:name,data:data});dlStatus("บันทึกไฟล์แล้ว: "+name);return true}
+  if(!canSave()){dlStatus("หน้านี้บันทึกไฟล์เองไม่ได้ ใช้ปุ่มคัดลอกข้อความ หรือเปิดใน Claude",true);return false}
+  try{await saveAny(name,data);dlStatus(dlCap?"บันทึกไฟล์แล้ว: "+name:"ดาวน์โหลดไฟล์แล้ว: "+name+" (ดูในโฟลเดอร์ดาวน์โหลดของเบราว์เซอร์)");return true}
   catch(e){dlStatus(e&&e.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่สำเร็จ ลองใหม่หรือใช้ปุ่มคัดลอกข้อความ",true);return false}
 }
 async function doExport(kind,v){
@@ -2048,7 +2063,7 @@ app.addEventListener("click",async function(e){
     case"logout":await lockNow(S.trial?"ออกจากโหมดทดลองแล้ว ข้อมูลที่กรอกไม่ถูกบันทึก":"ออกจากระบบแล้ว ร่างของคุณถูกบันทึกแบบเข้ารหัส","ok");break;
     case"trial":startTrial();break;
     case"reccopy":try{await navigator.clipboard.writeText(recState.code);setSt("recmsg","คัดลอกแล้ว")}catch(e){var rc=$("#recCode"),rg=document.createRange();rg.selectNodeContents(rc);var sl=getSelection();sl.removeAllRanges();sl.addRange(rg);setSt("recmsg","เลือกข้อความแล้ว กดคัดลอกเอง",true)}break;
-    case"recdl":if(!dlCap){setSt("recmsg","หน้านี้บันทึกไฟล์เองไม่ได้ ใช้ปุ่มคัดลอกแทน",true);break}try{await dlCap.save({filename:"E-Office-Flow-recovery-code.txt",data:"E-Office Flow รหัสกู้คืน\n"+recState.code+"\nเก็บไว้เป็นความลับ ใครมีรหัสนี้กับอีเมลของคุณจะตั้งรหัสผ่านใหม่ได้\n"});setSt("recmsg","บันทึกไฟล์แล้ว")}catch(e){setSt("recmsg","บันทึกไฟล์ไม่สำเร็จ",true)}break;
+    case"recdl":if(!canSave()){setSt("recmsg","หน้านี้บันทึกไฟล์เองไม่ได้ ใช้ปุ่มคัดลอกแทน",true);break}try{await saveAny("E-Office-Flow-recovery-code.txt","E-Office Flow รหัสกู้คืน\n"+recState.code+"\nเก็บไว้เป็นความลับ ใครมีรหัสนี้กับอีเมลของคุณจะตั้งรหัสผ่านใหม่ได้\n");setSt("recmsg","บันทึกไฟล์แล้ว")}catch(e){setSt("recmsg","บันทึกไฟล์ไม่สำเร็จ",true)}break;
     case"recgo":var rs0=recState;recState=null;if(rs0&&rs0.done)await rs0.done();break;
     case"newcode":modal({title:"สร้างรหัสกู้คืนใหม่",html:"<p>รหัสกู้คืนเดิมจะใช้ไม่ได้อีก และรหัสใหม่จะแสดงครั้งเดียว</p>",actions:[{label:"ยกเลิก",cls:"ghost"},{label:"สร้างรหัสใหม่",fn:newRecoveryCode}]});break;
     case"trialreg":S={};docs={};clearTimeout(idleT);authMode="register";history.replaceState(null,"","#register");render();break;
@@ -2072,7 +2087,7 @@ app.addEventListener("click",async function(e){
     case"pdf":exportDoc("pdf");break;
     case"print":printDoc();break;
     case"histf":histFilter.k=b.dataset.k;drawHist();break;
-    case"histcsv":await capsReady;if(!dlCap){setSt("histStatus","หน้านี้บันทึกไฟล์เองไม่ได้",true);break}try{await dlCap.save({filename:"ประวัติการทำรายการ.csv",data:histCSV()});setSt("histStatus","บันทึกไฟล์แล้ว")}catch(er){setSt("histStatus",er&&er.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่สำเร็จ",true)}break;
+    case"histcsv":await capsReady;if(!canSave()){setSt("histStatus","หน้านี้บันทึกไฟล์เองไม่ได้",true);break}try{await saveAny("ประวัติการทำรายการ.csv",histCSV());setSt("histStatus","บันทึกไฟล์แล้ว")}catch(er){setSt("histStatus",er&&er.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่สำเร็จ",true)}break;
     case"histclear":modal({title:"ล้างประวัติการทำรายการ",html:"<p>ประวัติทั้งหมดจะถูกลบ กู้คืนไม่ได้ (เอกสารและคลังไม่ถูกลบ)</p>",actions:[{label:"ยกเลิก",cls:"ghost"},{label:"ล้างประวัติ",cls:"danger",fn:function(){hist=[];saveDrafts();drawHist()}}]});break;
     case"issueno":issueNo();break;
     case"savelib":saveToLib();break;
@@ -2086,7 +2101,7 @@ app.addEventListener("click",async function(e){
     case"libres":var lr=libItem(b.dataset.id);if(lr){var vi=lr.vers.splice(+b.dataset.i,1)[0];if(vi){lr.vers.unshift({t:lr.updated,doc:lr.doc});lr.vers=lr.vers.slice(0,10);lr.doc=vi.doc;lr.title=docTitle(lr.type,lr.doc);lr.no=lr.doc.no||"";lr.date=lr.doc.date||"";lr.updated=Date.now();saveDrafts();drawLib();setSt("libStatus","กู้คืนเวอร์ชันแล้ว กด เปิดแก้ไข เพื่อดูเอกสาร");done("library","กู้คืนเวอร์ชันเก่า: "+lr.title,"กู้คืนเวอร์ชันแล้ว")}}break;
     case"libdup":var ld=libItem(b.dataset.id);if(ld){var cp=JSON.parse(JSON.stringify(ld));cp.id=newId();cp.title=ld.title+" (สำเนา)";cp.no="";cp.doc.no="";cp.status="ร่าง";cp.vers=[];cp.created=cp.updated=Date.now();lib.unshift(cp);libOpen=cp.id;saveDrafts();drawLibStats();drawLib();done("library","ทำสำเนา: "+ld.title,"ทำสำเนาแล้ว")}break;
     case"libdel":var dn=b.dataset.id;modal({title:"ลบเอกสารออกจากคลัง",html:"<p>เอกสารและเวอร์ชันย้อนหลังจะถูกลบ กู้คืนไม่ได้</p>",actions:[{label:"ยกเลิก",cls:"ghost"},{label:"ลบ",cls:"danger",fn:function(){var dli=libItem(dn);if(dli)logAct("library","ลบออกจากคลัง: "+dli.title);lib=lib.filter(function(x){return x.id!==dn});Object.keys(libLink).forEach(function(k){if(libLink[k]===dn)libLink[k]=null});saveDrafts();drawLibStats();drawLib()}}]});break;
-    case"libcsv":await capsReady;if(!dlCap){setSt("libStatus","หน้านี้บันทึกไฟล์เองไม่ได้",true);break}try{await dlCap.save({filename:"ทะเบียนหนังสือ.csv",data:libCSV()});setSt("libStatus","บันทึกไฟล์แล้ว")}catch(er){setSt("libStatus",er&&er.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่สำเร็จ",true)}break;
+    case"libcsv":await capsReady;if(!canSave()){setSt("libStatus","หน้านี้บันทึกไฟล์เองไม่ได้",true);break}try{await saveAny("ทะเบียนหนังสือ.csv",libCSV());setSt("libStatus","บันทึกไฟล์แล้ว")}catch(er){setSt("libStatus",er&&er.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่สำเร็จ",true)}break;
     case"dl":exportDoc("docx");break;
     case"copy":exportDoc("copy");break;
     case"maskdoc":var r2=maskDoc(docs[cur]);docs[cur]=r2.doc;drawFields();drawPreview();saveDrafts();dlStatus("ปกปิดข้อมูลส่วนบุคคล "+r2.n+" รายการแล้ว");break;
