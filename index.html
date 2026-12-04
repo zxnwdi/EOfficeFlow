@@ -911,7 +911,8 @@ function model(t,v){
     add({k:"row",label:"เรื่อง",val:v.subject,big:1,leader:1,lw:1.7,b:6});
     add({k:"row",label:"เรียน",val:v.to,lw:1.7,b:6});
     if(v.attach)add({k:"row",label:"สิ่งที่ส่งมาด้วย",val:v.attach,lw:3.2,b:6});
-    paraBlocks(v.body).forEach(add);
+    var memoBody=lines(v.body).filter(function(p,i,a){return !(i===a.length-1 && /^(จึงเรียนมาเพื่อโปรดพิจารณา)(อนุมัติ)?$/.test(p))}).join("\n");
+    paraBlocks(memoBody).forEach(add);
     add({k:"closingrow",closing:"จึงเรียนมาเพื่อโปรดพิจารณา",date:d,b:12});
     sign(0);
   }else if(t==="external"){
