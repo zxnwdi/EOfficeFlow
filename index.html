@@ -187,6 +187,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .paper .headl{text-align:justify;overflow-wrap:anywhere}
 .paper .gap{height:1.2em}
 .paper .x0{margin-left:7.5cm;overflow-wrap:anywhere}
+.paper .closingrow{display:grid;grid-template-columns:7.5cm 7.5cm;align-items:end;margin-top:12pt}
+.paper .closingrow .closing{text-align:left}
+.paper .closingrow .dateline{text-align:left}
+.paper .sigrow{margin-top:0}
 .paper .split{display:grid;grid-template-columns:7.5cm minmax(0,1fr)}
 .paper .split>div{overflow-wrap:anywhere}
 .paper .foot{overflow-wrap:anywhere}
@@ -830,7 +834,7 @@ TYPES.news={label:"ข่าวประชาสัมพันธ์",sub:"ข
 
 var EX={
  memo:{agency:"กองกลาง สำนักงานตัวอย่าง",no:"ตย 0001/",date:TODAY,subject:"ขออนุมัติจัดโครงการฝึกอบรมพัฒนาบุคลากร",to:"ผู้อำนวยการสำนักงานตัวอย่าง",
-  body:"ด้วยกองกลางมีความประสงค์จะจัดโครงการฝึกอบรมเพื่อพัฒนาทักษะการปฏิบัติงานของบุคลากร จำนวน 50 คน ระยะเวลา 3 วัน ในระหว่างวันที่ [ระบุ] ณ [ระบุสถานที่]\nในการนี้ จึงขออนุมัติจัดโครงการดังกล่าว โดยใช้งบประมาณจาก [ระบุแหล่งงบประมาณ] เป็นเงินทั้งสิ้น [ระบุ] บาท\nจึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ",name:"(นายตัวอย่าง ใจดี)",position:"หัวหน้ากองกลาง"},
+ body:"ด้วยกองกลางมีความประสงค์จะจัดโครงการฝึกอบรมเพื่อพัฒนาทักษะการปฏิบัติงานของบุคลากร จำนวน 50 คน ระยะเวลา 3 วัน ในระหว่างวันที่ [ระบุ] ณ [ระบุสถานที่]\nในการนี้ จึงขออนุมัติจัดโครงการดังกล่าว โดยใช้งบประมาณจาก [ระบุแหล่งงบประมาณ] เป็นเงินทั้งสิ้น [ระบุ] บาท",name:"(นายตัวอย่าง ใจดี)",position:"หัวหน้ากองกลาง"},
  external:{no:"ตย 0002/",addr:"สำนักงานตัวอย่าง\nถนนตัวอย่าง เขตตัวอย่าง\nกรุงเทพมหานคร 10000",date:TODAY,subject:"ขอเชิญเข้าร่วมประชุมคณะกรรมการ",to:"ผู้อำนวยการสำนักงานปลัดกระทรวง",ref:"",attach:"กำหนดการประชุม จำนวน 1 ฉบับ",
   body:"ด้วยสำนักงานตัวอย่างกำหนดจัดประชุมคณะกรรมการ ครั้งที่ 1/2570 ในวันที่ [ระบุ] เวลา [ระบุ] น. ณ ห้องประชุม [ระบุ] เพื่อพิจารณาแผนการดำเนินงานประจำปี\nในการนี้ จึงขอเชิญท่านหรือผู้แทนเข้าร่วมประชุมตามวัน เวลา และสถานที่ดังกล่าว รายละเอียดปรากฏตามสิ่งที่ส่งมาด้วย\nจึงเรียนมาเพื่อโปรดพิจารณา",
   closing:"ขอแสดงความนับถือ",name:"(นายตัวอย่าง ใจดี)",position:"ผู้อำนวยการสำนักงานตัวอย่าง",owner:"กองกลาง",tel:"0 2000 0000",email:"sample@example.com"},
@@ -908,9 +912,8 @@ function model(t,v){
     add({k:"row",label:"เรียน",val:v.to,lw:1.7,b:6});
     if(v.attach)add({k:"row",label:"สิ่งที่ส่งมาด้วย",val:v.attach,lw:3.2,b:6});
     paraBlocks(v.body).forEach(add);
-    add({k:"x0",text:"จึงเรียนมาเพื่อโปรดพิจารณา",b:12});
-    add({k:"dateline",text:d,ind:7.5,b:12});
-    sign(2);
+    add({k:"closingrow",closing:"จึงเรียนมาเพื่อโปรดพิจารณา",date:d,b:12});
+    sign(0);
   }else if(t==="external"){
     add({k:"emblem",size:3});
     var ad=lines(v.addr).slice(0,3);
@@ -1005,6 +1008,7 @@ function toHTML(B){
       case"item":return'<div class="item"'+mt(b.b)+'><span class="n">'+H(b.n)+'</span><span class="t">'+H(b.text)+'</span></div>';
       case"blank":var s="";for(var i=0;i<b.n;i++)s+='<div class="gap"></div>';return s;
       case"x0":return'<div class="x0"'+mt(b.b)+'>'+H(b.text)+'</div>';
+      case"closingrow":return'<div class="closingrow"'+mt(b.b)+'><div class="closing">'+H(b.closing)+'</div><div class="dateline">'+H(b.date)+'</div></div>';
       case"dateline":return'<div style="margin-left:'+b.ind+'cm;margin-top:'+(b.b||0)+'pt">'+H(b.text)+'</div>';
       case"signname":return'<div class="x0">'+H(b.text)+'</div>';
       case"signpos":return'<div style="margin-left:'+b.ind+'cm">'+H(b.text)+'</div>';
@@ -1029,6 +1033,7 @@ function toText(B){
       case"item":o.push("    "+b.n+" "+b.text);break;
       case"blank":for(var i=0;i<b.n;i++)o.push("");break;
       case"x0":case"signname":o.push(pad(CENTER)+b.text);break;
+      case"closingrow":o.push(pad(0)+b.closing+"    "+pad(CENTER)+b.date);break;
       case"dateline":case"signpos":o.push(pad(b.ind)+b.text);break;
       case"split":b.left.forEach(function(l){o.push(l)});b.right.forEach(function(l){o.push(pad(CENTER)+l)});break;
       case"seal":o.push(pad(CENTER)+"[ที่ประทับตรา] "+(b.initials||""));break;
@@ -1076,6 +1081,7 @@ function toDocx(B){
       case"item":out.push(P([R(b.n),TAB(),R(b.text)],{alignment:JUST,indent:{left:TW(3.5),hanging:TW(1)},b:b.b}));break;
       case"blank":for(var i=0;i<b.n;i++)out.push(P([R("")]));break;
       case"x0":case"signname":out.push(P([R(b.text)],{indent:{left:TW(CENTER)},b:b.b}));break;
+      case"closingrow":out.push(P([R(b.closing),TAB(),R(b.date)],{b:b.b,tabStops:[{type:TS.LEFT,position:TW(CENTER)}]}));break;
       case"dateline":out.push(P([R(b.text)],{indent:{left:TW(b.ind)},b:b.b}));break;
       case"signpos":out.push(P([R(b.text)],{indent:{left:TW(b.ind)}}));break;
       case"split":
