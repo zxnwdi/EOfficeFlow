@@ -15,7 +15,7 @@
   --brand-bg:rgba(10,28,70,.78); --brand-ink:#EAF0FA; --brand-muted:#B3C2DE;
   --b1:#7BA7FF; --b2:#B79BFF; --b3:#6FE3D4; --b4:#FFB6D5; --spot:rgba(88,120,255,.16); --dots:rgba(30,60,130,.12);
   --paper:#FFFFFF; --paper-ink:#303030; --shadow:0 1px 2px rgba(14,34,64,.08),0 14px 40px rgba(14,34,64,.10);
-  --ui:"THSarabunIT",serif; --doc:"THSarabunIT",serif;
+  --ui:"Noto Sans Thai","Leelawadee UI","Tahoma",sans-serif; --doc:"THSarabunIT",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#080E1C; --solid:#131D32; --surface:rgba(22,32,56,.42); --ink:#E8EEF9; --muted:#9AA9C4; --line:rgba(160,185,255,.17);
@@ -1765,7 +1765,7 @@ function viewWrite(){
       '<li><b>คำสั่ง</b> บรรทัดวันที่เยื้อง 5 ซม. · เว้น 3 บรรทัดก่อนชื่อ</li>'+
       '<li><b>หนังสือประทับตรา</b> มีที่ประทับตรา 4.5 ซม. และชื่อย่อกำกับ</li>'+
       '<li><b>เลขหน้า</b> กึ่งกลางด้านบน 15 pt ไม่แสดงหน้าแรก</li></ul>'+
-      '<p class="hint">อ้างอิง: ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และคู่มือการพิมพ์หนังสือราชการ คณะสถาปัตยกรรมศาสตร์ มหาวิทยาลัยศิลปากร (ปรับปรุง 22 ม.ค. 2567) ส่วนที่เป็นแนวปฏิบัติทั่วไปและไม่ได้ระบุในเอกสารอ้างอิง ได้แก่ ขนาด 20 pt ของหัวบรรทัดคำสั่ง ประกาศ และหนังสือรับรอง และการเยื้องข้อย่อย ฟอนต์เอกสารและเว็บใช้ THSarabunIT เท่านั้น ควรตรวจกับหน่วยงานอีกครั้งก่อนใช้จริง</p></details>'+
+      '<p class="hint">อ้างอิง: ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และคู่มือการพิมพ์หนังสือราชการ คณะสถาปัตยกรรมศาสตร์ มหาวิทยาลัยศิลปากร (ปรับปรุง 22 ม.ค. 2567) ส่วนที่เป็นแนวปฏิบัติทั่วไปและไม่ได้ระบุในเอกสารอ้างอิง ได้แก่ ขนาด 20 pt ของหัวบรรทัดคำสั่ง ประกาศ และหนังสือรับรอง และการเยื้องข้อย่อย หน้าจอเว็บใช้ฟอนต์อ่านง่ายแยกต่างหาก ส่วนเอกสาร Preview, Print, PDF และ Word ยังคงใช้ THSarabunIT เท่านั้น ควรตรวจกับหน่วยงานอีกครั้งก่อนใช้จริง</p></details>'+
     '</section>'+
     '<section class="pane-preview"><div id="piiBar" class="alert warn" hidden></div>'+
      '<div class="previewbar"><span class="note" id="pageNote"></span><div class="row-actions" style="margin:0"><button class="btn" type="button" data-act="dl">ดาวน์โหลด .docx</button><button class="btn ghost" type="button" data-act="pdf">PDF</button><button class="btn ghost" type="button" data-act="print">พิมพ์</button>'+(S.trial?'':'<button class="btn ghost" type="button" data-act="savelib">บันทึกลงคลัง</button>')+'<details class="more"><summary class="btn ghost" aria-label="คำสั่งเพิ่มเติม">เพิ่มเติม</summary><div class="menu"><button type="button" data-act="newdoc">เอกสารใหม่</button><button type="button" data-act="copy">คัดลอกข้อความ</button></div></details></div></div>'+
