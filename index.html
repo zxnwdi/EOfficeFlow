@@ -1,6 +1,5 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>E-Office Flow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("eof-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 /* Layout: sticky top bar + routed views (write / stats / security); split brand panel + form card for sign-in. Navy primary, small gold accent. */
@@ -11,8 +10,8 @@
   --danger:#B3261E; --ok:#1B7F4F; --warn:#946200; --field:rgba(255,255,255,.74);
   --brand-bg:rgba(10,28,70,.78); --brand-ink:#EAF0FA; --brand-muted:#B3C2DE;
   --b1:#7BA7FF; --b2:#B79BFF; --b3:#6FE3D4; --b4:#FFB6D5; --spot:rgba(88,120,255,.16); --dots:rgba(30,60,130,.12);
-  --paper:#FFFFFF; --paper-ink:#111111; --shadow:0 1px 2px rgba(14,34,64,.08),0 14px 40px rgba(14,34,64,.10);
-  --ui:"Sarabun","TH Sarabun New","THSarabunNew","Noto Sans Thai",system-ui,sans-serif; --doc:"Sarabun","TH Sarabun New",serif;
+  --paper:#FFFFFF; --paper-ink:#303030; --shadow:0 1px 2px rgba(14,34,64,.08),0 14px 40px rgba(14,34,64,.10);
+  --ui:"TH Sarabun New","TH SarabunPSK","TH Sarabun",sans-serif; --doc:"TH Sarabun New","TH SarabunPSK","TH Sarabun",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#080E1C; --solid:#131D32; --surface:rgba(22,32,56,.42); --ink:#E8EEF9; --muted:#9AA9C4; --line:rgba(160,185,255,.17);
@@ -167,10 +166,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 .paper .emb{width:var(--s);height:var(--s);border:1.5px dashed #9AA2B2;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#8C94A6;text-align:center;line-height:1.1;flex:none}
 .paper .memohead{position:relative;height:1.5cm;display:flex;align-items:center}
 .paper .memohead img{height:1.5cm;width:auto;flex:none}
-.paper .memohead h2{position:absolute;left:0;width:15cm;margin:0;text-align:center;font-size:28pt;font-weight:700;line-height:1.5cm}
+.paper .memohead h2{position:absolute;left:0;width:15cm;margin:0;text-align:center;font-size:29pt;font-weight:700;line-height:1.5cm}
 .paper .row{display:flex;gap:.3em;align-items:baseline}
 .paper .lb{flex:none}
-.paper .lb.big{font-size:16pt;font-weight:700}
+.paper .lb.big{font-size:20pt;font-weight:700}
 .paper .vl{flex:1;min-width:0;overflow-wrap:anywhere}
 .paper .vl.dots{border-bottom:1.5px dotted #333;min-height:1.1em}
 .paper .row2{display:grid;grid-template-columns:7.5cm minmax(0,1fr)}
@@ -601,7 +600,7 @@ details.fmt summary{cursor:pointer;font-weight:600}
   body>*:not(#printRoot){display:none!important}
   body::before{display:none!important}
   #printRoot{display:block!important}
-  #printRoot .paper{position:static!important;transform:none!important;width:auto!important;min-height:0!important;padding:0!important;box-shadow:none!important;background:#fff!important;background-image:none!important;color:#000!important;font-size:16pt}
+  #printRoot .paper{position:static!important;transform:none!important;width:auto!important;min-height:0!important;padding:0!important;box-shadow:none!important;background:#fff!important;background-image:none!important;color:#303030!important;font-family:"TH Sarabun New","TH SarabunPSK","TH Sarabun",serif!important;font-size:16pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* preview action bar: one line */
 .previewbar .row-actions{flex-wrap:wrap;gap:8px}
@@ -854,7 +853,7 @@ function thaiDate(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)ret
 function lines(s){return String(s||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)}
 
 /* =============== layout model: one block list feeds preview, Word and plain text =============== */
-/* Specs (cm / pt): A4, margins top 1.5 bottom 2 left 3 right 2, TH SarabunPSK 16, single spacing, justified,
+/* Specs (cm / pt): A4, margins top 1.5 bottom 2 left 3 right 2, TH Sarabun New 16, single spacing, justified,
    emblem 3 cm centred on the page (memo: 1.5 cm top-left), paragraph indent 2.5, signature block starts at the page centre (7.5 cm from the text edge). */
 var DEF_EMB={url:"data:image/png;base64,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",w:240,h:240};
 function defEmb(){return{url:DEF_EMB.url,w:DEF_EMB.w,h:DEF_EMB.h}}
@@ -864,7 +863,7 @@ var _cv=null;
 function mcm(text,pt,bold){
   try{
     _cv=_cv||document.createElement("canvas").getContext("2d");
-    _cv.font=(bold?"700 ":"400 ")+(pt*96/72)+"px Sarabun,'TH SarabunPSK',sans-serif";
+    _cv.font=(bold?"700 ":"400 ")+(pt*96/72)+'px "TH Sarabun New","TH SarabunPSK","TH Sarabun",sans-serif';
     var w=_cv.measureText(text).width/37.795;
     if(w>0)return w;
   }catch(e){}
@@ -1035,7 +1034,7 @@ function TW(cm){return Math.round(cm*567)}
 function dataBytes(url){var b=atob(url.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function toDocx(B){
   var D=window.docx,AL=D.AlignmentType,JUST=AL.THAI_DISTRIBUTE||AL.JUSTIFIED,TS=D.TabStopType;
-  var FONT={ascii:"TH SarabunPSK",hAnsi:"TH SarabunPSK",cs:"TH SarabunPSK",eastAsia:"TH SarabunPSK"};
+  var FONT={ascii:"TH Sarabun New",hAnsi:"TH Sarabun New",cs:"TH Sarabun New",eastAsia:"TH Sarabun New"};
   function R(t,o){o=o||{};var sz=(o.pt||16)*2;return new D.TextRun({text:N(t),bold:!!o.b,boldComplexScript:!!o.b,size:sz,sizeComplexScript:sz,font:FONT})}
   function TAB(){return new D.TextRun({children:[new D.Tab()],font:FONT,size:32,sizeComplexScript:32})}
   function P(ch,o){o=o||{};var b=o.b||0;delete o.b;var sp=o.spacing||{};sp.before=b*20;sp.after=0;o.spacing=sp;return new D.Paragraph(Object.assign({children:ch},o))}
@@ -1049,17 +1048,17 @@ function toDocx(B){
         break;
       case"memohead":
         var kids=[];if(assets.emblem)kids.push(IMG(assets.emblem,1.5).run);
-        kids.push(TAB());kids.push(R(b.text,{b:1,pt:28}));
+        kids.push(TAB());kids.push(R(b.text,{b:1,pt:29}));
         out.push(P(kids,{tabStops:[{type:TS.CENTER,position:TW(CENTER)}],spacing:assets.emblem?{}:{line:TW(1.5),lineRule:D.LineRuleType.EXACT}}));
         break;
       case"row":
-        var rk=[R(b.label,{b:b.big,pt:16}),b.lw?TAB():R(" "),R(b.val)],ro={b:b.b},tsx=[];
+        var rk=[R(b.label,{b:b.big,pt:b.big?20:16}),b.lw?TAB():R(" "),R(b.val)],ro={b:b.b},tsx=[];
         if(b.lw){tsx.push({type:TS.LEFT,position:TW(b.lw+0.1)});ro.indent={left:TW(b.lw+0.1),hanging:TW(b.lw+0.1)}}
         if(b.leader){rk.push(TAB());tsx.push({type:TS.RIGHT,position:TW(TEXTW),leader:D.LeaderType.DOT})}
         if(tsx.length)ro.tabStops=tsx;
         out.push(P(rk,ro));break;
       case"row2":
-        out.push(P([R(b.a.label,{b:1,pt:16}),R(" "),R(b.a.val),TAB(),R(b.c.label,{b:1,pt:16}),R(" "),R(b.c.val),TAB()],
+        out.push(P([R(b.a.label,{b:1,pt:20}),R(" "),R(b.a.val),TAB(),R(b.c.label,{b:1,pt:20}),R(" "),R(b.c.val),TAB()],
           {b:b.b,tabStops:[{type:TS.LEFT,position:TW(CENTER),leader:D.LeaderType.DOT},{type:TS.RIGHT,position:TW(TEXTW),leader:D.LeaderType.DOT}]}));break;
       case"center":out.push(P([R(b.text,{b:b.bold,pt:b.pt})],{alignment:AL.CENTER,b:b.b}));break;
       case"cdate":out.push(P([R(b.text)],{alignment:AL.CENTER,b:b.b}));break;
@@ -1539,7 +1538,7 @@ function histCSV(){
 /* print: clone the paper into #printRoot; @page margins follow the official spec */
 function printPageHTML(inner){
   var css=Array.prototype.map.call(document.querySelectorAll("style"),function(x){return x.textContent}).join("\n");
-  return'<!doctype html><html lang="th"><head><meta charset="utf-8"><title>E-Office Flow</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap"><style>'+css+'\nhtml,body{background:#fff!important;margin:0}.bg,#toasts{display:none!important}#printRoot{display:block!important;position:static!important}.pnote{font:14px sans-serif;background:#FFF7DD;padding:10px 16px;border-bottom:1px solid #E5C875}@media print{.pnote{display:none!important}}</style></head><body><div class="pnote">กำลังเปิดหน้าต่างพิมพ์ ถ้าไม่ขึ้นให้กด Ctrl+P (Mac: Cmd+P) แล้วเลือกเครื่องพิมพ์</div>'+inner+'<script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},900)})<\/script></body></html>';
+  return'<!doctype html><html lang="th"><head><meta charset="utf-8"><title>E-Office Flow</title><style>'+css+'\nhtml,body{background:#fff!important;margin:0;font-family:"TH Sarabun New","TH SarabunPSK","TH Sarabun",serif}.bg,#toasts{display:none!important}#printRoot{display:block!important;position:static!important}@media print{body>*:not(#printRoot){display:none!important}}</style></head><body>'+inner+'<script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},900)})<\/script></body></html>';
 }
 function printDoc(){
   var v=docs[cur];if(!v)return;
@@ -1742,7 +1741,7 @@ function viewWrite(){
      '<div class="card"><h2>ตรวจก่อนส่งออก</h2><ul class="check" id="check"></ul></div>'+
      '<details class="card fmt"><summary>มาตรฐานรูปแบบที่ใช้ในเอกสาร</summary><ul class="defs">'+
       '<li><b>กระดาษ</b> A4 · ขอบ บน 1.5 · ล่าง 2 · ซ้าย 3 · ขวา 2 ซม.</li>'+
-      '<li><b>ตัวอักษร</b> TH SarabunPSK 16 pt · ระยะบรรทัด 1 เท่า · ชิดขอบหน้า-หลัง</li>'+
+      '<li><b>ตัวอักษร</b> TH Sarabun New 16 pt · ระยะบรรทัด 1 เท่า · ชิดขอบหน้า-หลัง</li>'+
       '<li><b>ตราครุฑ</b> สูง 3 ซม. กึ่งกลางหน้ากระดาษ (บันทึกข้อความใช้ 1.5 ซม. มุมซ้ายบน)</li>'+
       '<li><b>ย่อหน้า</b> เยื้อง 2.5 ซม. เว้นก่อนย่อหน้า 6 pt</li>'+
       '<li><b>คำลงท้าย ชื่อ ตำแหน่ง</b> ตัวแรกอยู่กึ่งกลางหน้ากระดาษ ตำแหน่งอยู่กึ่งกลางใต้ชื่อ</li>'+
@@ -1750,7 +1749,7 @@ function viewWrite(){
       '<li><b>คำสั่ง</b> บรรทัดวันที่เยื้อง 5 ซม. · เว้น 3 บรรทัดก่อนชื่อ</li>'+
       '<li><b>หนังสือประทับตรา</b> มีที่ประทับตรา 4.5 ซม. และชื่อย่อกำกับ</li>'+
       '<li><b>เลขหน้า</b> กึ่งกลางด้านบน 15 pt ไม่แสดงหน้าแรก</li></ul>'+
-      '<p class="hint">อ้างอิง: ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และคู่มือการพิมพ์หนังสือราชการ คณะสถาปัตยกรรมศาสตร์ มหาวิทยาลัยศิลปากร (ปรับปรุง 22 ม.ค. 2567) ส่วนที่เป็นแนวปฏิบัติทั่วไปและไม่ได้ระบุในเอกสารอ้างอิง ได้แก่ ขนาด 20 pt ของหัวบรรทัดคำสั่ง ประกาศ และหนังสือรับรอง และการเยื้องข้อย่อย พรีวิวใช้ฟอนต์ Sarabun ซึ่งใกล้เคียง TH SarabunPSK ในไฟล์ Word ควรตรวจกับหน่วยงานอีกครั้งก่อนใช้จริง</p></details>'+
+      '<p class="hint">อ้างอิง: ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และคู่มือการพิมพ์หนังสือราชการ คณะสถาปัตยกรรมศาสตร์ มหาวิทยาลัยศิลปากร (ปรับปรุง 22 ม.ค. 2567) ส่วนที่เป็นแนวปฏิบัติทั่วไปและไม่ได้ระบุในเอกสารอ้างอิง ได้แก่ ขนาด 20 pt ของหัวบรรทัดคำสั่ง ประกาศ และหนังสือรับรอง และการเยื้องข้อย่อย ฟอนต์เอกสารและเว็บใช้ TH Sarabun New เท่านั้น ควรตรวจกับหน่วยงานอีกครั้งก่อนใช้จริง</p></details>'+
     '</section>'+
     '<section class="pane-preview"><div id="piiBar" class="alert warn" hidden></div>'+
      '<div class="previewbar"><span class="note" id="pageNote"></span><div class="row-actions" style="margin:0"><button class="btn" type="button" data-act="dl">ดาวน์โหลด .docx</button><button class="btn ghost" type="button" data-act="pdf">PDF</button><button class="btn ghost" type="button" data-act="print">พิมพ์</button>'+(S.trial?'':'<button class="btn ghost" type="button" data-act="savelib">บันทึกลงคลัง</button>')+'<details class="more"><summary class="btn ghost" aria-label="คำสั่งเพิ่มเติม">เพิ่มเติม</summary><div class="menu"><button type="button" data-act="newdoc">เอกสารใหม่</button><button type="button" data-act="copy">คัดลอกข้อความ</button></div></details></div></div>'+
